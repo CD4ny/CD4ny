@@ -1,14 +1,102 @@
 ---
+import MainLayout from '../layouts/MainLayout.astro';
 import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import Tags from '../components/Tags.astro';
 import Footer from '../components/Footer.astro';
-import MainLayout from "../layouts/MainLayout.astro";
-import Hero from "../components/Hero.astro";
+import { EDUCATION, EXPERIENCE, PROFILE, PROJECTS, SKILLS } from '../consts';
+
+const linkClass = 'underline decoration-russian_violet-800/60 underline-offset-4 hover:text-naples_yellow hover:decoration-naples_yellow';
 ---
+<MainLayout>
+  <Header />
+  <main>
+    <Hero />
 
-<!doctype html>
-<MainLayout class="bg-amber-400">
+    <Section id="experience" title="Experience">
+      <ol class="space-y-12">
+        {EXPERIENCE.map((job) => (
+          <li>
+            <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+              <h3 class="text-xl font-bold">
+                {job.role} ·{' '}
+                {job.companyUrl ? <a href={job.companyUrl} class={linkClass}>{job.company}</a> : job.company}
+              </h3>
+              <p class="text-sm text-alice_blue/60">
+                {job.period}{job.location && ` · ${job.location}`}
+              </p>
+            </div>
 
-	<Hero className="w-screen h-screen"/>
-	<Header/>
-	<Footer />
+            {job.summary && <p class="mt-2 text-alice_blue/85">{job.summary}</p>}
+            {job.highlights && (
+              <ul class="mt-2 list-disc space-y-1 pl-5 text-alice_blue/80 marker:text-lavender_pink">
+                {job.highlights.map((h) => <li>{h}</li>)}
+              </ul>
+            )}
+            {job.stack && <Tags items={job.stack} />}
+
+            {job.engagements && (
+              <div class="mt-5 space-y-6 border-l-2 border-russian_violet-500 pl-5">
+                {job.engagements.map((e) => (
+                  <div>
+                    <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+                      <h4 class="font-bold text-naples_yellow">
+                        {e.url ? <a href={e.url} class={linkClass}>{e.name}</a> : e.name}
+                      </h4>
+                      <p class="text-sm text-alice_blue/60">{e.period}</p>
+                    </div>
+                    <p class="mt-1 text-alice_blue/85">{e.summary}</p>
+                    <ul class="mt-2 list-disc space-y-1 pl-5 text-alice_blue/80 marker:text-lavender_pink">
+                      {e.highlights.map((h) => <li>{h}</li>)}
+                    </ul>
+                    <Tags items={e.stack} />
+                  </div>
+                ))}
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+    </Section>
+
+    <Section id="projects" title="Projects">
+      <ul class="grid gap-4 sm:grid-cols-2">
+        {PROJECTS.map((p) => (
+          <li class="rounded-xl border border-russian_violet-500 bg-russian_violet-300/60 p-5 transition hover:border-medium_slate_blue">
+            <h3 class="font-bold">
+              {p.url ? <a href={p.url} class={linkClass}>{p.name}</a> : p.name}
+            </h3>
+            <p class="mt-1 text-sm text-alice_blue/80">{p.description}</p>
+            <Tags items={p.stack} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    <Section id="skills" title="Skills">
+      <dl class="grid gap-x-8 gap-y-4 sm:grid-cols-[8rem_1fr]">
+        {SKILLS.map(([area, items]) => (
+          <>
+            <dt class="font-bold text-naples_yellow">{area}</dt>
+            <dd class="text-alice_blue/85">{items.join(' · ')}</dd>
+          </>
+        ))}
+      </dl>
+    </Section>
+
+    <Section id="education" title="Education & languages">
+      <ul class="space-y-2 text-alice_blue/85">
+        {EDUCATION.map((e) => <li>{e}</li>)}
+      </ul>
+    </Section>
+
+    <Section id="contact" title="Contact">
+      <p class="text-lg text-alice_blue/85">
+        Open to backend roles and freelance work. Write to{' '}
+        <a href={`mailto:${PROFILE.email}`} class={linkClass}>{PROFILE.email}</a>.
+      </p>
+    </Section>
+  </main>
+  <Footer />
 </MainLayout>

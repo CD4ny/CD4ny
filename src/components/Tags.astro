@@ -1,0 +1,11 @@
+---
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+<ul class="mt-3 flex flex-wrap gap-2">
+  {items.map((item) => (
+    <li class="rounded-full bg-russian_violet-500/70 px-3 py-0.5 text-xs text-alice_blue/90">{item}</li>
+  ))}
+</ul>

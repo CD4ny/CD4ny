@@ -1,13 +1,11 @@
 ---
-import BaseHead from "../components/BaseHead.astro";
-
-import {SITE_DESCRIPTION, SITE_TITLE} from "../consts";
+import BaseHead from '../components/BaseHead.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 ---
+<!doctype html>
 <html lang="en">
-<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION}></BaseHead>
-<body class="bg-primary dark:bg-dark">
-<main>
-    <slot/>
-</main>
-</body>
+  <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+  <body class="min-h-screen bg-dark font-sans text-alice_blue antialiased">
+    <slot />
+  </body>
 </html>

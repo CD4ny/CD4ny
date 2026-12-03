@@ -1,12 +1,22 @@
 ---
-import { SITE_TITLE } from '../consts';
-import Logo from "./Logo.astro";
----
+import { PROFILE } from '../consts';
 
-<header>
-	<nav>
-		<h1 class=" bg-amber-400 text-3xl font-bold underline">
-			Hello world!
-		</h1>
-	</nav>
+const links = [
+  ['Experience', '#experience'],
+  ['Projects', '#projects'],
+  ['Skills', '#skills'],
+  ['Contact', '#contact'],
+];
+---
+<header class="sticky top-0 z-20 border-b border-russian_violet-400/60 bg-dark/80 backdrop-blur">
+  <nav class="mx-auto flex max-w-4xl items-center justify-between px-6 py-3">
+    <a href="#top" class="font-bold tracking-wide text-alice_blue hover:text-naples_yellow">
+      {PROFILE.name.split(' ').slice(0, 2).join(' ')}
+    </a>
+    <ul class="hidden gap-6 text-sm sm:flex">
+      {links.map(([label, href]) => (
+        <li><a href={href} class="text-alice_blue/70 transition hover:text-naples_yellow">{label}</a></li>
+      ))}
+    </ul>
+  </nav>
 </header>
